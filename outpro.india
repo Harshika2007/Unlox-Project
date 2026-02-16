@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outpro.India — Corporate Website</title>
+
+  <style>
+    /* Base styles */
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #1f2933;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      font-weight: 600;
+    }
+
+    p {
+      line-height: 1.7;
+    }
+
+    /* Header / Hero */
+    header {
+      background-color: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 90px 20px 80px;
+    }
+
+    header h1 {
+      font-size: 46px;
+      max-width: 900px;
+      margin: 0 auto 18px;
+    }
+
+    header p {
+      max-width: 780px;
+      margin: 0 auto 32px;
+      color: #cbd5e1;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 13px 26px;
+      font-size: 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+    }
+
+    /* Sections */
+    section {
+      padding: 75px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 55px;
+    }
+
+    /* Cards & grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .light-bg {
+      background: #f8fafc;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 22px;
+      font-size: 14px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 32px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero -->
+  <header>
+    <h1>Building Reliable Digital Platforms for Growing Businesses</h1>
+    <p>
+      We help companies design and launch fast, scalable websites that look professional,
+      load quickly, and convert visitors into leads.
+    </p>
+
+    <button class="btn btn-primary" onclick="scrollTo('contact')">Start a Project</button>
+    <button class="btn btn-secondary" onclick="scrollTo('portfolio')">See Our Work</button>
+  </header>
+
+  <!-- Services -->
+  <section>
+    <h2 class="section-title">What We Do</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Website Development</h3>
+        <p>
+          Clean, responsive websites built with performance, SEO, and long-term
+          maintainability in mind.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>UI / UX Design</h3>
+        <p>
+          Interfaces designed for clarity and usability, not just aesthetics.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Digital Strategy</h3>
+        <p>
+          Structuring your site for conversions, analytics tracking, and future growth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="light-bg">
+    <h2 class="section-title">Selected Projects</h2>
+
+    <div class="grid">
+      <div class="card">Project Alpha — Lead generation platform</div>
+      <div class="card">Project Beta — Performance-focused corporate site</div>
+      <div class="card">Project Gamma — Enterprise UI redesign</div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <h2 class="section-title">Client Feedback</h2>
+
+    <div class="card" style="max-width:720px;margin:0 auto;text-align:center;">
+      <p>
+        “The website delivery was smooth and professional.
+        Performance and design were both spot on.”
+      </p>
+      <strong>— Corporate Client</strong>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="light-bg">
+    <h2 class="section-title">Let’s Talk</h2>
+
+    <div class="card" style="max-width:620px;margin:0 auto;">
+      <form onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your name" required
+          style="width:100%;padding:12px;margin-bottom:14px;">
+
+        <input type="email" placeholder="Email address" required
+          style="width:100%;padding:12px;margin-bottom:14px;">
+
+        <textarea placeholder="Tell us about your project" required
+          style="width:100%;padding:12px;margin-bottom:18px;"></textarea>
+
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> Outpro.India. All rights reserved.
+  </footer>
+
+  <script>
+    function scrollTo(sectionId) {
+      var el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("Thanks for reaching out. We’ll get back to you soon.");
+    }
+
+    document.getElementById("year").innerText = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
